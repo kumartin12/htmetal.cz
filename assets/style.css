@@ -340,3 +340,7 @@ html[lang="de"] h2, html[lang="de"] h3 { hyphens: auto; -webkit-hyphens: auto; o
   .mbar a { display: flex; align-items: center; justify-content: center; padding: 14px; font-weight: 600; text-decoration: none; color: var(--ink); border: 1.5px solid #C3CEDB; border-radius: var(--r); }
   .mbar a.p { background: var(--accent); border-color: var(--accent); color: #fff; }
 }
+
+/* právní odkazy */
+.hint a { color: inherit; text-decoration: underline; }
+.cc p a { color: #fff; text-decoration: underline; }
