@@ -92,13 +92,21 @@
     out.z.textContent = (-(2 + 3 * Math.min(1, p * 6 % 1.2))).toFixed(3);
   };
   // runs even with reduced motion: it is a small readout, not a large movement
+  // animates only while the hero is on screen, max ~30 fps, so it never competes with scrolling
   const t0 = performance.now();
+  let on = false, running = false, last = 0;
   const tick = now => {
+    if (!on) { running = false; return; }
+    requestAnimationFrame(tick);
+    if (now - last < 33) return;
+    last = now;
     const k = ((now - t0) % (T + 1500)) / T;
     draw(Math.min(1, k));
-    requestAnimationFrame(tick);
   };
-  requestAnimationFrame(tick);
+  const start = () => { if (!running) { running = true; requestAnimationFrame(tick); } };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) start(); }).observe(svg);
+  } else { on = true; start(); }
 })();
 
 // ===== v5: scroll progress =====
